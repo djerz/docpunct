@@ -69,6 +69,9 @@ test-zero-ad-feature ubuntu="24.04":
 test-neovide-feature ubuntu="24.04":
     {{docpunct}} test-neovide-feature {{ubuntu}}
 
+test-pocket-sync-feature ubuntu="24.04":
+    {{docpunct}} test-pocket-sync-feature {{ubuntu}}
+
 test:
     {{docpunct}} test
 

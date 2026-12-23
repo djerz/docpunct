@@ -163,6 +163,7 @@ node
 python-uv
 neovim
 neovide
+pocket-sync
 epel
 ```
 
@@ -595,6 +596,11 @@ OpenAI's official `@openai/codex` npm package.
 commands from Mistral's official `mistral-vibe` Python package.
 
 `python-uv` installs uv with Astral's standalone installer.
+
+`pocket-sync` builds the latest stable Pocket Sync release from source using
+Node, Rust, and Ubuntu's GTK/WebKitGTK 4.1 development packages. It installs a
+user-local command and desktop launcher, and preserves settings and Pocket
+data on removal. It is opt-in; see [Pocket Sync instructions](features/pocket-sync/HOWTO.md).
 
 `neovim` builds Neovim from source under `~/.cache/docpunct/src/neovim`.
 

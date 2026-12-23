@@ -1805,6 +1805,20 @@ The current initial implementation leaves the source checkout under
 
 ---
 
+## Pocket Sync feature
+
+The opt-in `pocket-sync` feature builds the latest stable upstream GitHub
+release using the managed Node and Rust toolchains, `npm ci`, and Tauri's
+release build with locked Cargo dependencies and bundling disabled. It installs
+Ubuntu GTK/WebKitGTK 4.1 development prerequisites, keeps sources under
+`~/.cache/docpunct/src/pocket-sync`, and installs a user-local binary, icon,
+release marker, command link, and desktop entry. Updates rebuild and refuse
+dirty source checkouts. Removal preserves user configuration, Pocket files,
+sources, and shared packages, and checks ownership before deleting artifacts.
+It is not a dependency of `desktop-apps`. Host-safe lifecycle coverage is part
+of `test-smoke`; `test-pocket-sync-feature` performs a real Ubuntu source
+build, update, library-resolution check, and removal in a disposable container.
+
 ## Neovide feature
 
 Neovide is installed with Cargo:

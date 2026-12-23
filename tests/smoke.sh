@@ -1071,5 +1071,6 @@ env \
 "$repo_root/tests/gcm-gpg-smoke.sh"
 "$repo_root/tests/ollama-smoke.sh"
 "$repo_root/tests/release-selection-smoke.sh"
+"$repo_root/tests/pocket-sync-smoke.sh"
 
 printf 'smoke tests passed\n'

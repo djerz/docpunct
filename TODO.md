@@ -2,6 +2,15 @@
 
 ## Resumable status
 
+- Added opt-in `pocket-sync`: builds the latest stable upstream source release
+  with Node, Rust, npm lockfile, and locked Cargo dependencies; installs a
+  user-local command and desktop launcher. Removal preserves user settings,
+  Pocket data, sources, toolchains, and shared packages. Verification:
+  ShellCheck, full host-safe smoke suite, git diff --check, feature discovery,
+  and real Ubuntu 24.04 source build/update/remove lifecycle with shared-library
+  resolution and settings preservation checks. Ubuntu 22.04/26.04 and GUI/device
+  interaction remain untested. No host installation was performed.
+
 - Fixed Node update failure when `default` -> `lts/*` resolves to an uninstalled
   release. Resolve a concrete installed migration source before installing,
   fall back to the newest installed Node, and migrate packages afterward only

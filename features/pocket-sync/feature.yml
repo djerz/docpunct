@@ -1,0 +1,4 @@
+description: Build and install Pocket Sync from the latest stable source release.
+depends:
+  - node
+  - rust
