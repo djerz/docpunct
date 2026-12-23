@@ -2,6 +2,19 @@
 
 ## Resumable status
 
+- Ubuntu 22.04 support has been dropped. Supported container releases are
+  24.04 and 26.04; every runner rejects 22.04 before Docker is invoked.
+  Removed the 22.04 matrix leg, optional-package probing for util-linux-extra,
+  and the old libfuse2 fallback (0 A.D. now uses libfuse2t64). Updated current
+  usage and architecture documentation; older verification entries below are
+  historical. Retained noninteractive mail setup and Docker resolute/noble
+  fallback because they remain relevant to supported releases. Container
+  bootstrap now installs Python for the existing keyring smoke test.
+  Verification: host ShellCheck, full smoke suite, git diff --check, and
+  complete Ubuntu 24.04/26.04 container integration matrix passed, including
+  util-linux-extra installation and libfuse2t64 availability. No host packages
+  were changed.
+
 - Added opt-in `pocket-sync`: builds the latest stable upstream source release
   with Node, Rust, npm lockfile, and locked Cargo dependencies; installs a
   user-local command and desktop launcher. Removal preserves user settings,
@@ -62,7 +75,7 @@
 - Docker was installed with docpunct in the previous session, the sibling `../dockerfiles` ShellCheck image was usable, and this repository now has a repeatable `just shellcheck` target.
 - A first testing architecture is in place:
   - `just test-smoke` runs host-safe Bash smoke tests with temporary home/cache directories.
-  - `just test-container ubuntu=VERSION` runs integration tests in disposable Ubuntu containers for 22.04, 24.04, or 26.04.
+  - `just test-container ubuntu=VERSION` runs integration tests in disposable Ubuntu containers for 24.04 or 26.04.
   - `just test-containers` runs the container test matrix.
   - `just test-docker-feature ubuntu=VERSION` runs the Docker feature in a separate privileged container.
   - `just test` currently runs ShellCheck and host-safe smoke tests only.

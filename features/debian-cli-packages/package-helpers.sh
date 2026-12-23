@@ -6,17 +6,6 @@ read_package_list() {
   grep -Ev '^[[:space:]]*(#|$)' "$path"
 }
 
-available_optional_packages() {
-  local package
-  for package in "$@"; do
-    if apt-cache show "$package" >/dev/null 2>&1; then
-      printf '%s\n' "$package"
-    else
-      printf 'Skipping optional package unavailable on this Ubuntu release: %s\n' "$package" >&2
-    fi
-  done
-}
-
 installed_packages() {
   local package
   for package in "$@"; do

@@ -197,7 +197,7 @@ Version 11 records the sessions that:
   `debian-gui-packages`, because the Cargo-built Neovide binary links against
   Fontconfig and FreeType
 - added a feature-specific non-privileged Neovide container test target for
-  Ubuntu 22.04, 24.04, and 26.04
+  Ubuntu 24.04 and 26.04
 - fixed dependency traversal so install, update, and cycle detection snapshot
   dependency lists before running child feature scripts; this prevents
   stdin-consuming scripts such as `apt-get` from draining the parent dependency
@@ -229,7 +229,8 @@ Version 11 records the sessions that:
 
 `docpunct` is a small, human-readable bootstrap system for installing, updating, and removing a personal Linux environment.
 
-The initial target platform is Ubuntu.
+Supported target platforms are Ubuntu 24.04 and 26.04. Ubuntu 22.04 support
+has been dropped, including its container matrix and package fallbacks.
 
 The repository must never contain passwords, private keys, tokens, machine-specific secrets, or personal private data.
 
@@ -364,18 +365,18 @@ docpunct relink
 docpunct bootstrap
 docpunct shellcheck
 docpunct test-smoke
-docpunct test-container [22.04|24.04|26.04]
+docpunct test-container [24.04|26.04]
 docpunct test-containers
-docpunct test-claude-code-cli-feature [22.04|24.04|26.04]
-docpunct test-devcontainer-cli-feature [22.04|24.04|26.04]
-docpunct test-doublecmd-feature [22.04|24.04|26.04]
-docpunct test-google-earth-pro-feature [22.04|24.04|26.04]
-docpunct test-github-copilot-cli-feature [22.04|24.04|26.04]
-docpunct test-mistral-vibe-feature [22.04|24.04|26.04]
-docpunct test-openai-codex-cli-feature [22.04|24.04|26.04]
-docpunct test-obsidian-feature [22.04|24.04|26.04]
-docpunct test-docker-feature [22.04|24.04|26.04]
-docpunct test-neovide-feature [22.04|24.04|26.04]
+docpunct test-claude-code-cli-feature [24.04|26.04]
+docpunct test-devcontainer-cli-feature [24.04|26.04]
+docpunct test-doublecmd-feature [24.04|26.04]
+docpunct test-google-earth-pro-feature [24.04|26.04]
+docpunct test-github-copilot-cli-feature [24.04|26.04]
+docpunct test-mistral-vibe-feature [24.04|26.04]
+docpunct test-openai-codex-cli-feature [24.04|26.04]
+docpunct test-obsidian-feature [24.04|26.04]
+docpunct test-docker-feature [24.04|26.04]
+docpunct test-neovide-feature [24.04|26.04]
 docpunct test
 ```
 
@@ -1021,14 +1022,8 @@ the executable as `fdfind`. The feature installs the package and creates:
 The `fd-find` feature owns that symlink. Removal must delete the symlink only
 when it points to `fdfind`; non-symlink `fd` files must be left untouched.
 
-Optional packages are installed when available for the Ubuntu release:
-
-```text
-util-linux-extra
-```
-
-Removal should remove only packages from the required and optional package
-lists that are currently installed.
+`util-linux-extra` is a regular required package on supported Ubuntu releases.
+Removal should remove only packages from the package list that are installed.
 
 ---
 
@@ -1484,7 +1479,6 @@ Docker's APT repository is Ubuntu-codename-specific. The feature uses
 `UBUNTU_CODENAME` from `/etc/os-release` by default:
 
 ```text
-Ubuntu 22.04 -> jammy
 Ubuntu 24.04 -> noble
 Ubuntu 26.04 -> resolute
 ```
@@ -1935,7 +1929,6 @@ fake NVM installation and verifies that `node` is available through `PATH`.
 Disposable Ubuntu container integration tests are explicit:
 
 ```sh
-./bin/docpunct test-container 22.04
 ./bin/docpunct test-container 24.04
 ./bin/docpunct test-container 26.04
 ./bin/docpunct test-containers
@@ -2035,7 +2028,7 @@ The first implementation must support:
 - bootstrap
 - ShellCheck
 - host-safe smoke tests
-- disposable Ubuntu 22.04, 24.04, and 26.04 container tests
+- disposable Ubuntu 24.04 and 26.04 container tests
 - feature-specific Docker, Double Commander, and Ollama container tests
 - dotfile backup and restore
 - Debian CLI package management

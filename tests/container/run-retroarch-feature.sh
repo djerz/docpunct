@@ -6,10 +6,10 @@ repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 image="ubuntu:${ubuntu_version}"
 
 case "$ubuntu_version" in
-  22.04|24.04|26.04) ;;
+  24.04|26.04) ;;
   *)
     printf 'unsupported Ubuntu version: %s\n' "$ubuntu_version" >&2
-    printf 'supported versions: 22.04, 24.04, 26.04\n' >&2
+    printf 'supported versions: 24.04, 26.04\n' >&2
     exit 2
     ;;
 esac

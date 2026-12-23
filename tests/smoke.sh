@@ -1067,6 +1067,16 @@ env \
   exit 1
 }
 
+# Unsupported container releases must fail before attempting any Docker work.
+for runner in "$repo_root"/tests/container/run*.sh; do
+  if output="$("$runner" 22.04 2>&1)"; then
+    printf 'expected Ubuntu 22.04 rejection: %s\n' "$runner" >&2
+    exit 1
+  fi
+  assert_contains "$output" 'unsupported Ubuntu version: 22.04'
+  assert_contains "$output" 'supported versions: 24.04, 26.04'
+done
+
 "$repo_root/tests/epel-smoke.sh"
 "$repo_root/tests/gcm-gpg-smoke.sh"
 "$repo_root/tests/ollama-smoke.sh"

@@ -1,2 +1,0 @@
-# Optional packages are installed when available for the Ubuntu release.
-util-linux-extra

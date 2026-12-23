@@ -30,4 +30,4 @@ the source checkout, Node, Rust, and shared system packages. Unrelated commands
 and desktop entries are preserved. This feature is not selected by `desktop-apps`.
 
 Run the real build/update/remove lifecycle in a disposable Ubuntu container with
-`./bin/docpunct test-pocket-sync-feature 24.04` (also accepts 22.04 and 26.04).
+`./bin/docpunct test-pocket-sync-feature 24.04` (also accepts 26.04).

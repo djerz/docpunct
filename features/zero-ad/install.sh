@@ -65,25 +65,9 @@ if [[ "${#missing_packages[@]}" -gt 0 ]]; then
 fi
 
 if [[ "${DOCPUNCT_ZERO_AD_SKIP_FUSE_PACKAGE:-0}" != 1 ]]; then
-  fuse_package=""
-  if dpkg-query -W -f='${db:Status-Abbrev}' libfuse2 2>/dev/null | grep -q '^ii '; then
-    fuse_package=""
-  elif dpkg-query -W -f='${db:Status-Abbrev}' libfuse2t64 2>/dev/null | grep -q '^ii '; then
-    fuse_package=""
-  else
+  if ! dpkg-query -W -f='${db:Status-Abbrev}' libfuse2t64 2>/dev/null | grep -q '^ii '; then
     sudo apt-get update
-    if apt-cache show libfuse2t64 >/dev/null 2>&1; then
-      fuse_package="libfuse2t64"
-    elif apt-cache show libfuse2 >/dev/null 2>&1; then
-      fuse_package="libfuse2"
-    else
-      printf 'could not find a libfuse2-compatible package needed by AppImages\n' >&2
-      exit 1
-    fi
-  fi
-
-  if [[ -n "$fuse_package" ]]; then
-    sudo apt-get install -y "$fuse_package"
+    sudo apt-get install -y libfuse2t64
   fi
 fi
 

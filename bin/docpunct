@@ -31,22 +31,22 @@ Usage:
   docpunct bootstrap
   docpunct shellcheck
   docpunct test-smoke
-  docpunct test-container [22.04|24.04|26.04]
+  docpunct test-container [24.04|26.04]
   docpunct test-containers
-  docpunct test-claude-code-cli-feature [22.04|24.04|26.04]
-  docpunct test-devcontainer-cli-feature [22.04|24.04|26.04]
-  docpunct test-doublecmd-feature [22.04|24.04|26.04]
-  docpunct test-google-earth-pro-feature [22.04|24.04|26.04]
-  docpunct test-github-copilot-cli-feature [22.04|24.04|26.04]
-  docpunct test-mistral-vibe-feature [22.04|24.04|26.04]
-  docpunct test-openai-codex-cli-feature [22.04|24.04|26.04]
-  docpunct test-ollama-feature [22.04|24.04|26.04]
-  docpunct test-obsidian-feature [22.04|24.04|26.04]
-  docpunct test-retroarch-feature [22.04|24.04|26.04]
-  docpunct test-zero-ad-feature [22.04|24.04|26.04]
-  docpunct test-docker-feature [22.04|24.04|26.04]
-  docpunct test-neovide-feature [22.04|24.04|26.04]
-  docpunct test-pocket-sync-feature [22.04|24.04|26.04]
+  docpunct test-claude-code-cli-feature [24.04|26.04]
+  docpunct test-devcontainer-cli-feature [24.04|26.04]
+  docpunct test-doublecmd-feature [24.04|26.04]
+  docpunct test-google-earth-pro-feature [24.04|26.04]
+  docpunct test-github-copilot-cli-feature [24.04|26.04]
+  docpunct test-mistral-vibe-feature [24.04|26.04]
+  docpunct test-openai-codex-cli-feature [24.04|26.04]
+  docpunct test-ollama-feature [24.04|26.04]
+  docpunct test-obsidian-feature [24.04|26.04]
+  docpunct test-retroarch-feature [24.04|26.04]
+  docpunct test-zero-ad-feature [24.04|26.04]
+  docpunct test-docker-feature [24.04|26.04]
+  docpunct test-neovide-feature [24.04|26.04]
+  docpunct test-pocket-sync-feature [24.04|26.04]
   docpunct test
 EOF
 }
@@ -396,7 +396,6 @@ run_claude_code_cli_feature_test() {
 }
 
 run_all_container_tests() {
-  run_container_tests 22.04
   run_container_tests 24.04
   run_container_tests 26.04
 }

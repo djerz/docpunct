@@ -4,6 +4,7 @@ This document explains how to use and extend `docpunct`.
 
 `docpunct` is a small personal bootstrap system for Ubuntu. It installs,
 updates, and removes features that define parts of a Linux user environment.
+Supported Ubuntu releases are 24.04 and 26.04; Ubuntu 22.04 is no longer supported.
 
 It is intentionally simple, explicit, and human-readable. It is not a general
 purpose package manager.
@@ -392,7 +393,7 @@ enable_telemetry = false
 
 Brave Browser, Visual Studio Code, Google Chrome, and GitHub CLI use upstream APT
 repositories with distro-independent `stable` suites, so the same source
-configuration is used on Ubuntu 22.04, 24.04, 26.04, and later supported
+configuration is used on Ubuntu 24.04, 26.04, and later supported
 Ubuntu versions. Their install scripts check the local Debian architecture
 before writing APT source files.
 
@@ -441,7 +442,7 @@ itself is also left in place; removal prints a manual cleanup hint when the
 group still exists.
 
 Docker's repository is Ubuntu-codename-specific. The Docker feature uses
-`UBUNTU_CODENAME` from `/etc/os-release`, so Ubuntu 22.04 uses `jammy`, Ubuntu
+`UBUNTU_CODENAME` from `/etc/os-release`, so Ubuntu
 24.04 uses `noble`, and Ubuntu 26.04 uses `resolute`. If Docker has not yet
 published a `resolute` repository, the feature falls back to `noble`. You can
 override the repository suite explicitly:
@@ -1011,10 +1012,8 @@ Run disposable Ubuntu container integration tests explicitly when Docker image
 pulls and APT/network work inside containers are acceptable:
 
 ```sh
-just test-container ubuntu=22.04
 just test-container ubuntu=24.04
 just test-container ubuntu=26.04
-./bin/docpunct test-container 22.04
 ./bin/docpunct test-container 24.04
 ./bin/docpunct test-container 26.04
 ```

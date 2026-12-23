@@ -21,3 +21,4 @@ pandoc
 texlive-latex-base
 texlive-latex-recommended
 texlive-fonts-recommended
+util-linux-extra

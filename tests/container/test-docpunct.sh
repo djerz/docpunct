@@ -6,6 +6,7 @@ apt-get install -y --no-install-recommends \
   bash \
   ca-certificates \
   git \
+  python3 \
   shellcheck \
   sudo \
   zstd
@@ -88,6 +89,8 @@ sudo -u docpunct-test \
       ./features/gcm-gpg/configure.sh
     grep -F "credentialStore = gpg" \
       "$HOME/.config/docpunct/git-credential-manager.gitconfig"
+    dpkg-query -W -f="\${Status}\n" util-linux-extra | grep -qx "install ok installed"
+    apt-cache show libfuse2t64 >/dev/null
     ./bin/docpunct install debian-mail-packages
     for package in isync notmuch libnotmuch-dev msmtp rsync libsecret-tools util-linux w3m; do
       dpkg-query -W -f="\${Status}\n" "$package" | grep -qx "install ok installed"
