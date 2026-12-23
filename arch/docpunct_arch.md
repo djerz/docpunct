@@ -1926,6 +1926,10 @@ that Neovide and future Cargo-using features do not depend on `.profile`,
 Host-safe smoke tests also include a regression that sources `.profile` with a
 fake NVM installation and verifies that `node` is available through `PATH`.
 
+Container tests default to Ubuntu 26.04 in the CLI, just targets, and direct
+runners. Explicit Ubuntu 24.04 compatibility runs remain supported;
+`test-containers` continues to run both releases.
+
 Disposable Ubuntu container integration tests are explicit:
 
 ```sh

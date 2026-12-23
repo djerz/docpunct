@@ -57,6 +57,9 @@ Run tests appropriate to the completed change:
   target.
 - Documentation-only changes: `git diff --check` is usually sufficient.
 
+Container test commands default to Ubuntu 26.04. Use explicit 24.04 arguments
+only for compatibility checks; `test-containers` still runs both supported releases.
+
 Container tests may pull images and run APT/network work inside disposable
 containers when needed.
 

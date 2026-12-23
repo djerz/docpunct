@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ubuntu_version="${1:-24.04}"
+ubuntu_version="${1:-26.04}"
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 image="ubuntu:${ubuntu_version}"
 

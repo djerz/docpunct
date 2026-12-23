@@ -2,6 +2,11 @@
 
 ## Resumable status
 
+- All container test commands now default to Ubuntu 26.04 across the CLI,
+  just targets, and direct runners. Use explicit 24.04 only for compatibility
+  checks; the full matrix still covers both releases. Recorded this testing
+  preference in AGENTS.md and current documentation.
+
 - Ubuntu 22.04 support has been dropped. Supported container releases are
   24.04 and 26.04; every runner rejects 22.04 before Docker is invoked.
   Removed the 22.04 matrix leg, optional-package probing for util-linux-extra,

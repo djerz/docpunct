@@ -1008,6 +1008,9 @@ just test
 
 The default test set runs ShellCheck and host-safe smoke tests only.
 
+All container test commands default to Ubuntu 26.04. Pass `24.04` explicitly
+for compatibility checks; `test-containers` runs both supported releases.
+
 Run disposable Ubuntu container integration tests explicitly when Docker image
 pulls and APT/network work inside containers are acceptable:
 
@@ -1028,15 +1031,15 @@ just test-containers
 The Docker feature has a separate privileged-container test target:
 
 ```sh
-just test-docker-feature ubuntu=24.04
-./bin/docpunct test-docker-feature 24.04
+just test-docker-feature ubuntu=26.04
+./bin/docpunct test-docker-feature 26.04
 ```
 
 Run the real Dev Container CLI npm lifecycle test with:
 
 ```sh
-just test-devcontainer-cli-feature ubuntu=24.04
-./bin/docpunct test-devcontainer-cli-feature 24.04
+just test-devcontainer-cli-feature ubuntu=26.04
+./bin/docpunct test-devcontainer-cli-feature 26.04
 ```
 
 This target is intentionally separate from `just test` and
@@ -1045,8 +1048,8 @@ This target is intentionally separate from `just test` and
 Run the real Claude Code CLI npm lifecycle test with:
 
 ```sh
-just test-claude-code-cli-feature ubuntu=24.04
-./bin/docpunct test-claude-code-cli-feature 24.04
+just test-claude-code-cli-feature ubuntu=26.04
+./bin/docpunct test-claude-code-cli-feature 26.04
 ```
 
 This target is intentionally separate from `just test` and
@@ -1055,8 +1058,8 @@ This target is intentionally separate from `just test` and
 Run the real Mistral Vibe uv-tool lifecycle test with:
 
 ```sh
-just test-mistral-vibe-feature ubuntu=24.04
-./bin/docpunct test-mistral-vibe-feature 24.04
+just test-mistral-vibe-feature ubuntu=26.04
+./bin/docpunct test-mistral-vibe-feature 26.04
 ```
 
 This target is intentionally separate from `just test` and
@@ -1065,8 +1068,8 @@ This target is intentionally separate from `just test` and
 Run the real OpenAI Codex CLI npm lifecycle test with:
 
 ```sh
-just test-openai-codex-cli-feature ubuntu=24.04
-./bin/docpunct test-openai-codex-cli-feature 24.04
+just test-openai-codex-cli-feature ubuntu=26.04
+./bin/docpunct test-openai-codex-cli-feature 26.04
 ```
 
 This target is intentionally separate from `just test` and
@@ -1075,8 +1078,8 @@ This target is intentionally separate from `just test` and
 Run the isolated Ollama release lifecycle test with:
 
 ```sh
-just test-ollama-feature ubuntu=24.04
-./bin/docpunct test-ollama-feature 24.04
+just test-ollama-feature ubuntu=26.04
+./bin/docpunct test-ollama-feature 26.04
 ```
 
 The test uses a locally generated, checksummed stand-in release archive. It
@@ -1088,37 +1091,37 @@ The Double Commander feature has a separate non-privileged container test
 target:
 
 ```sh
-just test-doublecmd-feature ubuntu=24.04
-./bin/docpunct test-doublecmd-feature 24.04
+just test-doublecmd-feature ubuntu=26.04
+./bin/docpunct test-doublecmd-feature 26.04
 ```
 
 The Neovide feature has a separate non-privileged container test target:
 
 ```sh
-just test-neovide-feature ubuntu=24.04
-./bin/docpunct test-neovide-feature 24.04
+just test-neovide-feature ubuntu=26.04
+./bin/docpunct test-neovide-feature 26.04
 ```
 
 The Obsidian feature has a separate non-privileged container test target:
 
 ```sh
-just test-obsidian-feature ubuntu=24.04
-./bin/docpunct test-obsidian-feature 24.04
+just test-obsidian-feature ubuntu=26.04
+./bin/docpunct test-obsidian-feature 26.04
 ```
 
 The Google Earth Pro feature has a separate non-privileged container test
 target:
 
 ```sh
-just test-google-earth-pro-feature ubuntu=24.04
-./bin/docpunct test-google-earth-pro-feature 24.04
+just test-google-earth-pro-feature ubuntu=26.04
+./bin/docpunct test-google-earth-pro-feature 26.04
 ```
 
 The GitHub Copilot CLI feature has a separate non-privileged container test:
 
 ```sh
-just test-github-copilot-cli-feature ubuntu=24.04
-./bin/docpunct test-github-copilot-cli-feature 24.04
+just test-github-copilot-cli-feature ubuntu=26.04
+./bin/docpunct test-github-copilot-cli-feature 26.04
 ```
 
 ---
