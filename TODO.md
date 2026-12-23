@@ -2,6 +2,19 @@
 
 ## Resumable status
 
+- Audited every feature's install/update release policy; inventory is in
+  arch/release-policy.md. Neovim selects the latest published stable release;
+  Rust updates stable only. APT sources and RetroArch's two-core exception stay.
+  Fixed Vibe's resolver fallback: restricted prereleases silently selected
+  2.2.1, which failed with newer MCP. Resolve current stable Vibe from PyPI
+  metadata and require that exact release while allowing upstream dependency
+  prereleases. Python 3.12 avoids Python 3.15 native-extension incompatibility.
+  Vibe 3.2.8 starts successfully without an MCP pin. Verification: ShellCheck,
+  full smoke suite (including version validation and failure propagation),
+  live stable metadata checks, and complete Ubuntu 26.04 Vibe install/startup/
+  update/startup/remove lifecycle passed, preserving config and uv. No host
+  upgrade performed.
+
 - All container test commands now default to Ubuntu 26.04 across the CLI,
   just targets, and direct runners. Use explicit 24.04 only for compatibility
   checks; the full matrix still covers both releases. Recorded this testing

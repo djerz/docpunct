@@ -379,8 +379,10 @@ OpenAI API key; docpunct does not create or store credentials.
 
 `mistral-vibe` installs Mistral's official `mistral-vibe` Python package as an
 isolated uv tool and provides the `vibe` and `vibe-acp` commands. It depends on
-`python-uv`; uv downloads a compatible managed Python 3.12 or later runtime
-when necessary. After installation, run `vibe --setup` to configure a
+`python-uv`; uv uses Python 3.12, downloading a managed runtime when
+necessary. Install and update resolve the current stable version from PyPI
+and require that exact Vibe release, preventing silent fallback to older
+versions. Its upstream dependencies may include prereleases. After installation, run `vibe --setup` to configure a
 user-owned Mistral login, API key, local model, or other compatible provider.
 Docpunct does not create or store credentials. Removal preserves uv, managed
 Python runtimes, unrelated tools, and all user-owned state under `~/.vibe`.
@@ -568,6 +570,8 @@ newer than LTS. Updates carry global npm packages over from the installed previo
 default, falling back to the newest locally installed Node if that alias is stale.
 Package migration is skipped when the selected version is already current or no
 previous Node is installed.
+
+See the [per-feature release policy audit](arch/release-policy.md).
 
 External tool features resolve stable upstream releases at install/update time:
 GitHub release assets, npm's `latest` tag, crates.io, rustup stable, or uv's stable

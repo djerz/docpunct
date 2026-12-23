@@ -19,7 +19,10 @@ sudo -u docpunct-test \
   bash -lc '
     set -euo pipefail
     cd /workspace/docpunct
-    ./bin/docpunct install mistral-vibe
+    if ! ./bin/docpunct install mistral-vibe; then
+      cat "$DOCPUNCT_CACHE_DIR"/log/*mistral-vibe.log
+      exit 1
+    fi
     export PATH="$HOME/.local/bin:$PATH"
     command -v vibe
     command -v vibe-acp
@@ -28,6 +31,7 @@ sudo -u docpunct-test \
     mkdir -p "$HOME/.vibe"
     printf "preserve me\n" >"$HOME/.vibe/config.toml"
     ./bin/docpunct update mistral-vibe
+    vibe --version
     ./bin/docpunct remove mistral-vibe
     hash -r
     ! command -v vibe

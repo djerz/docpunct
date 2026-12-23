@@ -115,4 +115,52 @@ if DOCPUNCT_ZERO_AD_VERSION=../invalid "$repo_root/features/zero-ad/install.sh" 
   printf 'expected invalid 0 A.D. version to fail\n' >&2
   exit 1
 fi
+# Exercise Neovim release selection without compiling on the host.
+cat >"$tmpdir/bin/curl" <<'MOCK'
+#!/usr/bin/env bash
+[[ "${RELEASE_TEST_NETWORK_FAIL:-0}" = 0 ]] || exit 22
+printf '{"tag_name":"%s","draft":false,"prerelease":%s}\n' "${RELEASE_TEST_TAG:-v99.8.7}" "${RELEASE_TEST_PRERELEASE:-false}"
+MOCK
+for tool in git make rustup; do
+  cat >"$tmpdir/bin/$tool" <<'MOCK'
+#!/usr/bin/env bash
+printf '%s %s\n' "${0##*/}" "$*" >>"$RELEASE_TEST_LOG"
+MOCK
+  chmod +x "$tmpdir/bin/$tool"
+done
+export DOCPUNCT_SRC_DIR="$tmpdir/src"
+mkdir -p "$DOCPUNCT_SRC_DIR/neovim/.git"
+export DOCPUNCT_FEATURE_DIR="$repo_root/features/neovim"
+for action in install update; do
+  "$DOCPUNCT_FEATURE_DIR/$action.sh"
+done
+grep -Fq 'fetch origin refs/tags/v99.8.7:refs/tags/v99.8.7' "$RELEASE_TEST_LOG"
+for tag in null v99.8.7-rc1; do
+  if RELEASE_TEST_TAG="$tag" "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
+done
+if RELEASE_TEST_PRERELEASE=true "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
+if RELEASE_TEST_NETWORK_FAIL=1 "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
+"$repo_root/features/rust/update.sh"
+grep -Fxq 'rustup update stable' "$RELEASE_TEST_LOG"
+# Vibe must not backtrack to an older app to avoid upstream beta dependencies.
+cat >"$tmpdir/bin/curl" <<'MOCK'
+#!/usr/bin/env bash
+[[ "${RELEASE_TEST_NETWORK_FAIL:-0}" = 0 ]] || exit 22
+printf '{"info":{"version":"%s"}}\n' "${RELEASE_TEST_TAG:-99.8.7}"
+MOCK
+cat >"$HOME/.local/bin/uv" <<'MOCK'
+#!/usr/bin/env bash
+printf 'uv %s\n' "$*" >>"$RELEASE_TEST_LOG"
+exit "${RELEASE_TEST_UV_EXIT:-0}"
+MOCK
+export DOCPUNCT_FEATURE_DIR="$repo_root/features/mistral-vibe"
+for action in install update; do
+  "$DOCPUNCT_FEATURE_DIR/$action.sh"
+done
+grep -Fxq 'uv tool install --python 3.12 --upgrade --prerelease allow mistral-vibe==99.8.7' "$RELEASE_TEST_LOG"
+for tag in null 99.8.7rc1 99.8.7b1; do
+  if RELEASE_TEST_TAG="$tag" "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
+done
+if RELEASE_TEST_NETWORK_FAIL=1 "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
+if RELEASE_TEST_UV_EXIT=42 "$DOCPUNCT_FEATURE_DIR/install.sh"; then exit 1; fi
 printf 'release selection smoke tests passed\n'

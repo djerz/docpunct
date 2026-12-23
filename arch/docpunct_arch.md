@@ -1723,7 +1723,10 @@ official `mistral-vibe` Python package as an isolated uv tool. It provides the
 that first installs uv.
 
 Install and update select the latest stable package version. uv may install a
-managed Python 3.12 or later runtime when the host lacks a compatible Python.
+managed Python 3.12 runtime for native-extension compatibility. Install and
+update resolve PyPI metadata for the current stable Vibe release and require
+that exact version, with dependency prereleases allowed as required by upstream.
+Resolution failure must propagate rather than backtrack to an older Vibe.
 Removal uninstalls only the `mistral-vibe` tool; it must preserve uv, managed
 Python runtimes, unrelated uv tools, and all user-owned authentication,
 configuration, sessions, and other state under `~/.vibe`.
@@ -1764,6 +1767,9 @@ cache removal may be added later if it can be done conservatively.
 
 ---
 
+See [the per-feature release policy audit](release-policy.md) for all channels
+and the intentional RetroArch testing-core exception.
+
 ## Neovim feature
 
 Neovim must be built from source.
@@ -1776,8 +1782,8 @@ Source repository location:
 
 Update behavior:
 
-1. Fetch tags.
-2. Select the latest stable tag.
+1. Query the latest published stable GitHub release and fetch its validated tag.
+2. Check out that release tag.
 3. Rebuild and reinstall regardless of local state.
 
 Removal should remove:

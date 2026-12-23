@@ -8,9 +8,9 @@ if [[ ! -d "$repo/.git" ]]; then
   git clone https://github.com/neovim/neovim.git "$repo"
 fi
 
-git -C "$repo" fetch --tags --force
-tag="$(git -C "$repo" tag -l 'v[0-9]*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
-[[ -n "$tag" ]] || { printf 'could not determine latest stable Neovim tag\n' >&2; exit 1; }
+tag="$(curl -fsSL https://api.github.com/repos/neovim/neovim/releases/latest |
+  jq -er 'select(.draft == false and .prerelease == false) | .tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))')"
+git -C "$repo" fetch origin "refs/tags/$tag:refs/tags/$tag"
 git -C "$repo" checkout "$tag"
 make -C "$repo" CMAKE_BUILD_TYPE=RelWithDebInfo CMAKE_INSTALL_PREFIX="$HOME/.local"
 make -C "$repo" install
